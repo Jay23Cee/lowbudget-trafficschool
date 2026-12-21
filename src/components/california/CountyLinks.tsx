@@ -75,6 +75,25 @@ export function CountyLinks({ statewide = false }: { statewide?: boolean }) {
           )
         })}
       </ul>
+      <nav aria-label='South Bay and Harbor Area guides' className='mt-7 border-t border-brand-border pt-5'>
+        <h3 className='font-poppins text-lg font-semibold'>South Bay &amp; Long Beach traffic school</h3>
+        <ul className='mt-2 grid gap-3 md:grid-cols-3 md:gap-4'>
+          {CALIFORNIA_GUIDES.map(guide => guide.kind === 'city' && (
+            <li key={guide.slug}>
+              <Link className='group block py-2' href={getCaliforniaGuideRoute(guide.slug)}>
+                <span className='flex items-center gap-2 font-semibold text-teal-800 group-hover:underline'>
+                  {guide.shortTitle} <FiArrowRight aria-hidden />
+                </span>
+                <span className='mt-1 block text-sm leading-6 text-slate-600'>
+                  {guide.slug === 'torrance' && 'Redondo Beach, Gardena & the Beach Cities'}
+                  {guide.slug === 'long-beach' && 'Signal Hill, San Pedro & Wilmington'}
+                  {guide.slug === 'inglewood' && 'Hawthorne, El Segundo & Lennox'}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   )
 }

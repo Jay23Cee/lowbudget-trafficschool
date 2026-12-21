@@ -1,5 +1,29 @@
 export const CALIFORNIA_GUIDES = [
   {
+    slug: 'torrance',
+    kind: 'city',
+    shortTitle: 'Torrance',
+    title: 'Torrance traffic school and South Bay tickets',
+    description: 'Check the courthouse on a Torrance, Redondo Beach or Gardena ticket, find the LA court’s traffic school option and separate parking fines from course fees.',
+    lastReviewed: '2026-12-21',
+  },
+  {
+    slug: 'long-beach',
+    kind: 'city',
+    shortTitle: 'Long Beach',
+    title: 'Long Beach traffic school and Harbor Area tickets',
+    description: 'Find the Long Beach courthouse, check a Signal Hill or San Pedro ticket and confirm that Los Angeles Superior Court received your traffic school completion.',
+    lastReviewed: '2026-12-21',
+  },
+  {
+    slug: 'inglewood',
+    kind: 'city',
+    shortTitle: 'Inglewood',
+    title: 'Inglewood traffic school for Hawthorne and El Segundo drivers',
+    description: 'Check your Inglewood courthouse notice, find traffic school instructions for Hawthorne and El Segundo tickets and see how to request more time.',
+    lastReviewed: '2026-12-21',
+  },
+  {
     slug: 'los-angeles-county',
     kind: 'county',
     shortTitle: 'Los Angeles County',
@@ -140,6 +164,76 @@ const sanDiegoLocations = {
 }
 
 export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent> = {
+  torrance: {
+    answer: 'Look for the court name on your ticket first. If it says Torrance Courthouse, use the Los Angeles Superior Court traffic school page to look up your case and check whether you can enroll.',
+    primaryLink: losAngeles,
+    sections: [
+      {
+        heading: 'Which South Bay court is on the notice?',
+        text: 'Torrance Courthouse is at 825 Maple Avenue, Torrance, CA 90503. The county directory specifies the part of Torrance west of Western Avenue. Even within Torrance, check your assigned location before making a trip.',
+        points: [
+          'The directory also lists Redondo Beach, Hermosa Beach and Manhattan Beach.',
+          'Other listed communities include Gardena, Lawndale, Lomita, Palos Verdes Estates, Rancho Palos Verdes, Rolling Hills and Rolling Hills Estates.',
+        ],
+        sources: [{ label: 'County directory for Torrance Courthouse', href: 'https://locator.lacounty.gov/lac/Location/3176785/los-angeles-county-superior-court---southwest-district---torrance-courthouse' }],
+      },
+      {
+        heading: 'Was it a City of Torrance parking ticket?',
+        text: 'For a city parking citation, follow the parking instructions on the ticket. The city has a separate lookup using the citation or license plate number. You can skip the course search for that citation.',
+        sources: [{ label: 'City of Torrance parking tickets', href: 'https://www.torranceca.gov/How-Do-I/Pay/Parking-Tickets' }],
+      },
+      {
+        heading: 'Compare the full price before enrolling',
+        text: 'For a moving violation, check your traffic school option with the court. Save the approved deadline and the court payment receipt. When comparing online schools, add tuition and required extras to that court total only once.',
+        sources: [schoolList, statewide],
+      },
+    ],
+    related: ['los-angeles-county', 'cost', 'eligibility', 'inglewood'],
+  },
+  'long-beach': {
+    answer: 'If your ticket names Long Beach Courthouse, check the case with Los Angeles Superior Court. You can start online with your ticket number or driver’s license number.',
+    primaryLink: losAngeles,
+    sections: [
+      {
+        heading: 'Match the Magnolia Avenue location',
+        text: 'The county lists Long Beach Courthouse at 275 Magnolia Avenue, Long Beach, CA 90802. Its district includes Signal Hill, San Pedro, Wilmington, Harbor City and Catalina Island. Check the location printed on your notice before heading downtown.',
+        sources: [{ label: 'County directory for Long Beach Courthouse', href: 'https://locator.lacounty.gov/lac/Location/3176789/los-angeles-county-superior-court---south-district---long-beach-courthouse' }],
+      },
+      {
+        heading: 'Live in Long Beach but have an Orange County ticket?',
+        text: 'Use the county handling the citation. If your notice says Orange County Superior Court, follow its OC Pay instructions. For a Los Angeles case, use the LA court lookup and save the completion deadline when the court approves your request.',
+        sources: [orangeCountyPortal, losAngeles],
+      },
+      {
+        heading: 'Confirm your course reached the court',
+        text: 'Keep your school receipt and completion date. LA Superior Court recommends checking the ticket online at least a week after you finish. If your deadline is closer or the record is missing, contact the school and court promptly.',
+        sources: [losAngeles],
+      },
+    ],
+    related: ['los-angeles-county', 'orange-county', 'check-completion', 'torrance'],
+  },
+  inglewood: {
+    answer: 'For an Inglewood Courthouse traffic ticket, open the Los Angeles Superior Court instructions and check your case before paying a school. Keep the response date on your notice handy.',
+    primaryLink: losAngeles,
+    sections: [
+      {
+        heading: 'Check the Regent Street address',
+        text: 'The county lists Inglewood Courthouse at 1 Regent Street, Inglewood, CA 90301. The district also covers Hawthorne, El Segundo and Lennox. If you live in one of those cities but your notice names another court, follow that notice.',
+        sources: [{ label: 'County directory for Inglewood Courthouse', href: 'https://locator.lacounty.gov/lac/Location/3176787/los-angeles-county-superior-court---southwest-district---torrance' }],
+      },
+      {
+        heading: 'Which date is coming up?',
+        text: 'If you still need to respond to the ticket, ask the court about traffic school before the response date. If the court has already approved traffic school, look for the separate course completion date in your confirmation.',
+        sources: [statewide],
+      },
+      {
+        heading: 'Request more time on an LA case',
+        text: 'Use the court’s extension lookup to see which options your case offers. Check that the extension applies to completing traffic school. Keep the original deadline on your calendar until the court confirms a new one.',
+        sources: [losAngelesExtension],
+      },
+    ],
+    related: ['los-angeles-county', 'deadline', 'eligibility', 'torrance'],
+  },
   'los-angeles-county': {
     answer:
       'Los Angeles Superior Court lists a $64 processing fee and 64 days to finish traffic school. The fee goes to the court. Your school charges tuition separately. Check your notice for the exact amount and due date.',
@@ -174,7 +268,7 @@ export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent>
         sources: [losAngelesExtension],
       },
     ],
-    related: ['cost', 'deadline', 'check-completion'],
+    related: ['torrance', 'long-beach', 'inglewood', 'cost', 'deadline', 'check-completion'],
   },
   'orange-county': {
     answer:

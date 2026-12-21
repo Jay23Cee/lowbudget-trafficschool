@@ -6,6 +6,7 @@ import html from 'next/dist/compiled/node-html-parser/index.js'
 const origin = process.env.TEST_ORIGIN
 const california = '/online-traffic-school/california'
 const pilots = [
+  'torrance', 'long-beach', 'inglewood',
   'los-angeles-county', 'orange-county', 'san-diego-county',
   'cost', 'eligibility', 'check-completion', '18-month-rule', 'deadline',
 ].map(slug => california + '/' + slug)
@@ -20,7 +21,7 @@ async function request(path, status = 200) {
   return response
 }
 
-test('sitemap lists exactly 63 canonical URLs and each page is indexable', { skip: !origin }, async () => {
+test('sitemap lists exactly 66 canonical URLs and each page is indexable', { skip: !origin }, async () => {
   const states = (await readdir('src/content/states'))
     .filter(name => name.endsWith('.md'))
     .map(name => '/online-traffic-school/' + name.slice(0, -3))
@@ -32,7 +33,7 @@ test('sitemap lists exactly 63 canonical URLs and each page is indexable', { ski
   assert.equal(xml.querySelector('urlset').getAttribute('xmlns'), 'http://www.sitemaps.org/schemas/sitemap/0.9')
   const urls = xml.querySelectorAll('urlset > url > loc').map(node => node.text)
   assert.equal(states.length, 50)
-  assert.equal(new Set(urls).size, 63)
+  assert.equal(new Set(urls).size, 66)
   assert.deepEqual(urls.sort(), paths.map(path => site.origin + path).sort())
 
   const titles = new Set()

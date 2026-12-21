@@ -19,7 +19,7 @@ Run `npm run verify` before publishing. It runs ESLint, the TypeScript and unit 
 - `/online-traffic-school/california` is the statewide guide. `/california` and `/About` permanently redirect to the canonical California and About pages.
 - The county guides and articles at `/online-traffic-school/california/[guide]` come from `src/data/california-guides.ts`. Update each guide’s source links and review date when rechecking it.
 - The 50 Markdown files in `src/content/states` supply state metadata, answers, and guide text. The California page has a dedicated interactive template. The other states use the shared state template. The generator only fills missing files with an introductory checklist.
-- `/sitemap.xml` contains the five core pages, 50 state guides and eight California guides. Redirects, errors and referral paths are excluded. Update the route tests when adding pages.
+- `/sitemap.xml` contains the five core pages, 50 state guides and 11 California guides. Redirects, errors and referral paths are excluded. Update the route tests when adding pages.
 - Set `NEXT_PUBLIC_SITE_URL` to the public origin without a path, query or fragment. The default matches the live www domain and public robots file.
 
 ## Referrals
