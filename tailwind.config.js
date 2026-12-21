@@ -8,8 +8,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      minHeight: { 10: '2.5rem', 11: '2.75rem', 12: '3rem' },
+      minWidth: { 10: '2.5rem', 11: '2.75rem' },
       fontFamily: {
-        inter: ['Inter', 'sans-serif'],
+        inter: ['Inter Variable', 'sans-serif'],
         poppins: ['Poppins', 'sans-serif'],
       },
       screens: {
@@ -22,15 +24,15 @@ module.exports = {
       colors: {
         brand: {
           main: '#FFD400',
-          ink: '#0A0A0A',
+          ink: '#10233C',
           primary: '#FFD400',
           'primary-hover': '#F5C400',
-          accent: '#C58B00',
+          accent: '#076B68',
           'accent-soft': '#FFF6BF',
-          surface: '#F7F5ED',
-          'surface-alt': '#FFF3A3',
-          border: '#D6D0BA',
-          'border-strong': '#8A846F',
+          surface: '#F5F7F9',
+          'surface-alt': '#FFF8D6',
+          border: '#DBE1E7',
+          'border-strong': '#8B98A6',
           success: '#246B3D',
           secondary: '#FFD400',
         },

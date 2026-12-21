@@ -1,126 +1,78 @@
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
-import { useRouter } from 'next/router'
-import { FaArrowRight, FaBars, FaHome, FaTimes } from 'react-icons/fa'
+import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi'
 
-const HEADER_LINKS = [
-  { href: '/california', label: 'California Guide' },
-  { href: '/#state-guides', label: 'State Guides' },
+import { CALIFORNIA_ROUTE, getCaliforniaGuideRoute } from '@/lib/routes'
+
+const navigation = [
+  { href: CALIFORNIA_ROUTE, label: 'California guide' },
+  { href: getCaliforniaGuideRoute('cost'), label: 'Cost & fees' },
+  { href: '/#state-guides', label: 'Other states' },
   { href: '/about', label: 'About' },
 ]
 
 export function SiteHeader() {
-  const router = useRouter()
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const isHomePage = router.pathname === '/'
-
-  function closeMobileMenu(): void {
-    setIsMobileMenuOpen(false)
-  }
+  const [open, setOpen] = useState(false)
+  const closeMenu = () => setOpen(false)
 
   return (
-    <header className='sticky top-0 z-40 border-b border-brand-border bg-white/95 backdrop-blur'>
-      <div className='mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-4 px-4 py-2 md:px-6'>
-        <Link
-          href='/'
-          className='relative block h-[52px] w-[154px] shrink-0 sm:h-[56px] sm:w-[174px] md:w-[190px]'
-          aria-label='Low Budget Traffic School home'
-          onClick={closeMobileMenu}
-        >
+    <header
+      className='sticky top-0 z-40 border-b border-slate-200 bg-white'
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          closeMenu()
+          document.getElementById('menu-toggle')?.focus()
+        }
+      }}
+    >
+      <div className='mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 md:px-6 md:py-2.5'>
+        <Link href='/' onClick={closeMenu} aria-label='Low Budget Traffic School home'>
           <Image
             src='/assets/lowbudget-traffic-school-logo-header.png'
+            width={188}
+            height={62}
             alt='Low Budget Traffic School'
-            fill
+            className='h-auto w-[148px] sm:w-[166px] md:w-[188px]'
             priority
-            sizes='(max-width: 479px) 154px, (max-width: 767px) 174px, 190px'
-            className='block object-contain object-left'
           />
         </Link>
-        <nav aria-label='Main navigation' className='flex items-center gap-2'>
-          <ul className='hidden items-center gap-1 text-sm font-medium text-slate-700 lg:flex'>
-            {isHomePage ? null : (
-              <li>
-                <Link
-                  href='/'
-                  className='inline-flex min-h-10 items-center gap-2 rounded-md px-3 py-2 transition hover:bg-brand-surface hover:text-brand-ink focus-visible:bg-brand-surface'
-                >
-                  <FaHome aria-hidden='true' />
-                  Home
-                </Link>
-              </li>
-            )}
-            {HEADER_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className='inline-flex min-h-10 items-center rounded-md px-3 py-2 transition hover:bg-brand-surface hover:text-brand-ink focus-visible:bg-brand-surface'
-                >
-                  {link.label}
-                </Link>
-              </li>
+        <nav aria-label='Main navigation' className='flex items-center gap-3 lg:gap-10'>
+          <div id='site-links' className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full border-y border-slate-200 bg-white px-4 py-3 shadow-lg lg:static lg:flex lg:gap-7 lg:border-0 lg:p-0 lg:shadow-none`}>
+            {[{ href: '/', label: 'Home' }, ...navigation].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className='py-3 text-[15px] font-semibold text-slate-700 hover:text-teal-800 hover:underline hover:underline-offset-4 lg:first:hidden'
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
             ))}
-          </ul>
+            <Link href={CALIFORNIA_ROUTE + '#traffic-school-helper'} onClick={closeMenu} className='primary-action sm:hidden'>
+              Check my next step <FiArrowRight aria-hidden />
+            </Link>
+          </div>
           <Link
-            href='/#state-selector'
-            className='hidden min-h-10 items-center gap-2 rounded-md bg-brand-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:bg-slate-800 sm:inline-flex'
+            href={CALIFORNIA_ROUTE + '#traffic-school-helper'}
+            onClick={closeMenu}
+            className='hidden min-h-11 items-center gap-3 rounded-lg bg-brand-ink px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 sm:inline-flex'
           >
-            Find your state
-            <FaArrowRight aria-hidden='true' />
+            Check my next step <FiArrowRight aria-hidden className='text-lg text-brand-primary' />
           </Link>
           <button
             type='button'
-            aria-controls='mobile-navigation'
-            aria-expanded={isMobileMenuOpen}
-            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className='inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-brand-border-strong bg-white text-brand-ink transition hover:bg-brand-surface lg:hidden'
-            onClick={() => setIsMobileMenuOpen((currentValue) => !currentValue)}
+            id='menu-toggle'
+            aria-controls='site-links'
+            aria-expanded={open}
+            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setOpen(!open)}
+            className='grid h-11 w-11 place-items-center rounded-lg border border-slate-200 text-2xl lg:hidden'
           >
-            {isMobileMenuOpen ? (
-              <FaTimes aria-hidden='true' />
-            ) : (
-              <FaBars aria-hidden='true' />
-            )}
+            {open ? <FiX aria-hidden /> : <FiMenu aria-hidden />}
           </button>
         </nav>
       </div>
-      {isMobileMenuOpen ? (
-        <div
-          id='mobile-navigation'
-          className='border-t border-brand-border bg-white px-4 py-4 shadow-lg lg:hidden'
-        >
-          <div className='mx-auto grid w-full max-w-7xl gap-2 text-sm font-semibold text-slate-700'>
-            {isHomePage ? null : (
-              <Link
-                href='/'
-                className='flex min-h-11 items-center gap-2 rounded-md px-3 py-2 transition hover:bg-brand-surface hover:text-brand-ink'
-                onClick={closeMobileMenu}
-              >
-                <FaHome aria-hidden='true' />
-                Home
-              </Link>
-            )}
-            {HEADER_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className='flex min-h-11 items-center rounded-md px-3 py-2 transition hover:bg-brand-surface hover:text-brand-ink'
-                onClick={closeMobileMenu}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href='/#state-selector'
-              className='mt-2 flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand-ink px-4 py-2 text-white transition hover:bg-slate-800'
-              onClick={closeMobileMenu}
-            >
-              Find your state
-              <FaArrowRight aria-hidden='true' />
-            </Link>
-          </div>
-        </div>
-      ) : null}
     </header>
   )
 }

@@ -1,8 +1,8 @@
 import { US_STATES } from '@/data/states'
+import { CALIFORNIA_GUIDES } from '@/data/california-guides'
 
 export const CORE_SITE_ROUTES = [
   '/',
-  '/california',
   '/about',
   '/privacy',
   '/terms',
@@ -10,6 +10,11 @@ export const CORE_SITE_ROUTES = [
 ]
 
 export const TRAFFIC_SCHOOL_101_REDIRECT_ROUTE = '/go/trafficschool101'
+export const CALIFORNIA_ROUTE = getStateGuideRoute('california')
+
+export function getCaliforniaGuideRoute(slug: string): string {
+  return `${CALIFORNIA_ROUTE}/${slug}`
+}
 
 export function getAllStateRoutes(): string[] {
   return US_STATES.map((state) => getStateGuideRoute(state.slug))
@@ -23,7 +28,11 @@ export function getAllGoRoutes(): string[] {
 }
 
 export function getAllIndexableRoutes(): string[] {
-  return [...CORE_SITE_ROUTES, ...getAllStateRoutes()]
+  return [
+    ...CORE_SITE_ROUTES,
+    ...getAllStateRoutes(),
+    ...CALIFORNIA_GUIDES.map(({ slug }) => getCaliforniaGuideRoute(slug)),
+  ]
 }
 
 export function getStateGuideRoute(stateSlug: string): string {

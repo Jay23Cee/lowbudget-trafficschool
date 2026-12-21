@@ -33,7 +33,7 @@ export function StateLinkGrid({
             className='group block h-full rounded-lg border border-brand-border bg-white px-4 py-3 text-sm text-slate-700 shadow-sm transition hover:border-brand-primary hover:bg-brand-surface-alt'
           >
             <span className='flex items-center justify-between gap-3'>
-              <span className='font-semibold text-brand-ink group-hover:text-brand-primary'>
+              <span className='font-semibold text-brand-ink group-hover:text-teal-800'>
                 {state.name}
               </span>
               <span className='rounded-md bg-brand-surface px-2 py-1 text-xs font-semibold text-slate-700 ring-1 ring-brand-border'>
@@ -45,7 +45,7 @@ export function StateLinkGrid({
                 <span className='mt-2 block leading-relaxed text-slate-600'>
                   Review eligibility questions, cost notes, and provider next steps for {state.name}.
                 </span>
-                <span className='mt-3 inline-flex font-semibold text-brand-accent group-hover:text-brand-primary'>
+                <span className='mt-3 inline-flex font-semibold text-brand-accent group-hover:text-teal-900'>
                   View guide
                 </span>
               </>

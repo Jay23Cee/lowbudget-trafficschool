@@ -2,187 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0px;
-  padding: 0px;
-  box-sizing: border-box;
-}
 html {
-  background-color: #f7f5ed;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 90px;
+  background: #f5f7f9;
 }
+
 body {
-  background-color: #f7f5ed;
-  color: #0a0a0a;
-  font-family: Inter, sans-serif;
+  color: #10233c;
+  font-family: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
 }
+
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid #ffd400;
-  outline-offset: 3px;
+  outline: 3px solid #007981;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
 }
+
 ::selection {
-  background-color: #fff3a3;
-  color: #0a0a0a;
+  background: #fff3a3;
+  color: #10233c;
 }
 
-.state-choice-hero {
-  isolation: isolate;
-  background:
-    linear-gradient(90deg, rgba(3, 12, 25, 0.86) 0%, rgba(3, 12, 25, 0.72) 52%, rgba(3, 12, 25, 0.82) 100%),
-    url('/assets/traffic-school-hero.png') center / cover no-repeat;
+summary::-webkit-details-marker {
+  display: none;
 }
 
-.state-choice-hero::before,
-.state-choice-hero::after {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  content: "";
-  pointer-events: none;
-}
-
-.state-choice-hero::before {
-  opacity: 0.08;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  background-size: 80px 80px;
-  transform: rotate(-8deg) scale(1.18);
-}
-
-.state-choice-hero::after {
-  opacity: 0.1;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 212, 0, 0.2), transparent 22rem),
-    repeating-linear-gradient(
-      122deg,
-      transparent 0,
-      transparent 74px,
-      rgba(255, 255, 255, 0.16) 75px,
-      rgba(255, 255, 255, 0.16) 77px,
-      transparent 78px,
-      transparent 148px
-    );
-}
-
-/* shadows  */
-.reviewCardShadow {
-  box-shadow: -1px 1px 14px -4px rgba(0, 0, 0, 0.75);
-}
-
-/* =====> styles for drawer */
-.drawer {
-  width: 50% !important;
-  background-color: #0a0a0a !important;
-}
-.slick-prev,
-.slick-next {
-  top: 45% !important;
-}
-
-.slick-prev::before {
-  color: #c58b00 !important;
-}
-.slick-next::before {
-  color: #c58b00 !important;
-}
-.sldierCard {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-}
-.slick-dots li button:before {
-  font-size: 10px !important;
-  color: #c58b00 !important;
-}
-
-.slick-list {
-  min-height: 410px !important;
-}
-@media screen and (max-width: 800px) {
-  .slick-prev {
-    left: -10px !important;
+@layer components {
+  .primary-action {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-primary px-5 py-3 text-[15px] font-bold text-brand-ink transition-colors hover:bg-brand-primary-hover;
   }
-  .slick-next {
-    right: -10px !important;
+  .guide-link {
+    @apply inline-flex items-center gap-2 font-semibold text-teal-800 underline-offset-4 hover:underline;
   }
-  .slick-list {
-    height: 400px !important;
+  .section-heading {
+    @apply font-poppins text-[1.65rem] font-bold leading-tight tracking-[-0.035em] text-brand-ink md:text-[2rem] md:leading-tight;
   }
-}
-@media screen and (max-width: 600px) {
-  .slick-prev {
-    left: -5px !important;
-  }
-  .slick-next {
-    right: -5px !important;
-  }
-}
-/* =====> swiper css end here */
-@media screen and (max-width: 700px) {
-  .drawer {
-    width: 70% !important;
-  }
-}
-@media screen and (max-width: 500px) {
-  .drawer {
-    width: 100% !important;
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-accent;
   }
 }
 
-/* scroll bar style */
-::-webkit-scrollbar {
-  width: 8px;
+.coast-shade {
+  background: linear-gradient(90deg, rgba(6, 22, 43, .97) 0%, rgba(8, 25, 48, .89) 26%, rgba(8, 25, 48, .66) 44%, rgba(8, 25, 48, .08) 73%),
+    linear-gradient(0deg, rgba(7, 22, 40, .35), transparent 35%);
 }
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-::-webkit-scrollbar-thumb {
-  /* background: #888; */
-  background-color: #ffd400;
-}
-/* ======> specific div scroll bar */
 
-.srollBar::-webkit-scrollbar {
-  width: 8px;
-}
-.srollBar::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 30px;
-}
-.srollBar::-webkit-scrollbar-thumb {
-  background-color: #ffd400;
-  border-radius: 30px;
-}
-/* =====> faq styles */
-.faq-title {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  text-transform: uppercase !important;
-}
-.faq-title h2 {
-  font-size: 34px !important;
-  margin-bottom: 10px !important;
-  font-weight: 600 !important;
-  font-family: inter;
-}
-.row-title-text {
-  font-family: inter;
-  font-size: 18px !important;
-  user-select: none;
-}
-.row-content-text {
-  font-family: inter;
-  font-size: 16px !important;
-  color: #8a6400 !important;
-  user-select: none;
-}
-@media screen and (max-width: 400px) {
-  .row-title-text {
-    font-size: 16px !important;
-  }
-  .slick-next {
-    right: -5px !important;
+@media (max-width: 767px) {
+  .coast-shade {
+    background: linear-gradient(0deg, rgba(6, 22, 43, .98) 0%, rgba(6, 22, 43, .9) 48%, rgba(6, 22, 43, .55) 75%, rgba(6, 22, 43, .07) 100%);
   }
 }

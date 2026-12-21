@@ -20,7 +20,7 @@ class MyDocument extends Document {
         <Head>
           <meta name='application-name' content={SITE_NAME} />
           <meta name='apple-mobile-web-app-title' content={SITE_NAME} />
-          <meta name='theme-color' content='#0a0a0a' />
+          <meta name='theme-color' content='#10233c' />
           <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
           <link rel='icon' href='/favicon.ico' sizes='any' />
           <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
@@ -36,7 +36,13 @@ class MyDocument extends Document {
                     window.dataLayer = window.dataLayer || []
                     function gtag(){dataLayer.push(arguments)}
                     gtag('js', new Date())
-                    gtag('config', ${JSON.stringify(measurementId)})
+                    gtag('config', ${JSON.stringify(measurementId)}, {
+                      send_page_view: false,
+                      allow_google_signals: false,
+                      allow_ad_personalization_signals: false,
+                      page_location: location.origin + location.pathname,
+                      page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+                    })
                   `,
                 }}
               />

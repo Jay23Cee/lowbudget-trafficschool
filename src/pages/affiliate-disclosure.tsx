@@ -31,9 +31,9 @@ export default function AffiliateDisclosurePage() {
               How affiliate links work
             </h2>
             <p className='leading-relaxed text-slate-700'>
-              Outbound provider links currently use the default TrafficSchool101 affiliate link.
-              The homepage state selector sends users to the `/go/[state]` redirect route, which
-              then forwards them to the provider with our affiliate tracking parameters.
+              We label partner offers near the link. If you follow one, the school can use a
+              referral code to credit us for a qualifying course. Links to government resources
+              and our own guides do not earn a commission.
             </p>
           </div>
 
@@ -43,8 +43,8 @@ export default function AffiliateDisclosurePage() {
             </h2>
             <p className='leading-relaxed text-slate-700'>
               Pricing may vary by state, course type, provider, certificate delivery, and current
-              provider terms. We only display prices when they are manually verified in our site
-              data. If a price is not listed, use the provider link to check the current cost.
+              provider terms. When we feature a discount, it applies to the course price only.
+              Check the final price, any required extras and the separate amount due to your court.
             </p>
           </div>
 

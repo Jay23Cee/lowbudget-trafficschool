@@ -1,49 +1,26 @@
 import { GetServerSideProps } from 'next'
 
-import { buildAffiliateUrl } from '@/data/affiliate-links'
+import { getVerifiedOffer } from '@/data/affiliate-links'
 import { findStateBySlug } from '@/data/states'
-import { logger } from '@/lib/logger'
+import { getStateGuideRoute } from '@/lib/routes'
 
-export const getServerSideProps: GetServerSideProps = async ({ params, query }) => {
+export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  res.setHeader('Cache-Control', 'private, no-store')
+
   const stateSlug = params?.state
-
   if (typeof stateSlug !== 'string' || !findStateBySlug(stateSlug)) {
-    logger.warn('affiliate_redirect_invalid_state', 'Invalid state affiliate redirect requested', {
-      stateParamType: typeof stateSlug,
-      stateSlug: typeof stateSlug === 'string' ? stateSlug : undefined,
-    })
-
-    return {
-      notFound: true,
-    }
+    return { notFound: true }
   }
 
-  const forwardedQuery = Object.fromEntries(
-    Object.entries(query).filter(([key]) => key !== 'state')
-  )
+  const offer = getVerifiedOffer(stateSlug)
+  const section = stateSlug === 'california' ? '#provider' : ''
 
-  try {
-    const destination = buildAffiliateUrl(stateSlug, forwardedQuery)
-
-    logger.info('affiliate_redirect_created', 'State affiliate redirect generated', {
-      stateSlug,
-      destinationHost: new URL(destination).hostname,
-      forwardedQueryKeys: Object.keys(forwardedQuery),
-    })
-
-    return {
-      redirect: {
-        destination,
-        permanent: false,
-      },
-    }
-  } catch (error) {
-    logger.error('affiliate_redirect_failed', 'Failed to generate state affiliate redirect', error, {
-      stateSlug,
-      forwardedQueryKeys: Object.keys(forwardedQuery),
-    })
-
-    throw error
+  return {
+    redirect: {
+      destination: offer?.destinationUrl ?? getStateGuideRoute(stateSlug) + section,
+      permanent: false,
+    },
   }
 }
 

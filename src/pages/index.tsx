@@ -1,299 +1,154 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  FaArrowRight,
-  FaCheckCircle,
-  FaClipboardCheck,
-  FaExternalLinkAlt,
-  FaMapMarkedAlt,
-  FaShieldAlt,
-} from 'react-icons/fa'
+import { FiArrowRight, FiChevronDown, FiMapPin } from 'react-icons/fi'
 
-import { AffiliateDisclosure } from '@/components/AffiliateDisclosure'
+import { CountyLinks } from '@/components/california/CountyLinks'
+import { GuideLinks } from '@/components/california/GuideLinks'
 import { PageContainer } from '@/components/layout/PageContainer'
-import { StateAffiliateRedirectForm } from '@/components/state/StateAffiliateRedirectForm'
-import { StateLinkGrid } from '@/components/state/StateLinkGrid'
-import { TOP_STATES, US_STATES } from '@/data/states'
+import { CALIFORNIA_GUIDES } from '@/data/california-guides'
+import { US_STATES } from '@/data/states'
+import { CALIFORNIA_ROUTE, getCaliforniaGuideRoute, getStateGuideRoute } from '@/lib/routes'
 import { buildSeoMeta, SeoHead } from '@/lib/seo'
+import { getAbsoluteUrl, SITE_NAME } from '@/lib/site-config'
 
-const STATE_GUIDE_SLUGS = TOP_STATES
+const meta = buildSeoMeta(
+  '/',
+  'California Traffic School by County | Low Budget Traffic School',
+  'Got a California traffic ticket? Find your county’s court instructions, check deadlines and compare court fees with online traffic school costs before you pay.'
+)
 
-const SEARCH_CUES = [
-  'Pick the state named on your ticket',
-  'Open the provider site in one click',
-  'Check acceptance and total price before paying',
-]
-
-const EXPLANATION_CARDS = [
+const structuredData = [
   {
-    title: 'Compare low cost options by state',
-    description:
-      'Start with the state connected to your ticket, court, insurer, employer, or driver improvement requirement so you can compare lower cost online traffic school options in the right place.',
-    icon: FaMapMarkedAlt,
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: meta.canonical,
+    description: meta.description,
   },
   {
-    title: 'Check the full price before you pay',
-    description:
-      'State guides keep advertised pricing, possible certificate or processing fee questions, provider terms, and disclosure context together.',
-    icon: FaClipboardCheck,
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: meta.canonical,
+    logo: getAbsoluteUrl('/assets/lowbudget-traffic-school-logo-header.png'),
   },
   {
-    title: 'Continue with budget context',
-    description:
-      'Provider buttons remain available after the visitor has seen the state-specific price, eligibility, and reporting checks that matter.',
-    icon: FaExternalLinkAlt,
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'California county traffic school guides',
+    itemListElement: CALIFORNIA_GUIDES.filter(guide => guide.kind === 'county').map((guide, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: guide.title,
+      url: getAbsoluteUrl(getCaliforniaGuideRoute(guide.slug)),
+    })),
   },
-]
-
-const VISUAL_POINTS = [
-  'Traffic school acceptance can vary by state, court, ticket type, and deadline.',
-  'Low advertised prices do not always include every certificate, court, or processing cost.',
-  'Provider pricing, certificate handling, and reporting rules should be checked before paying.',
-  'Low Budget Traffic School is a referral guide, not a court, DMV office, or course operator.',
-]
-
-const HOME_FAQ = [
-  {
-    question: 'How do I find a low cost online traffic school?',
-    answer:
-      'Start with your state guide, then compare the provider price, certificate fees, reporting process, deadlines, support options, and refund terms before enrolling.',
-  },
-  {
-    question: 'Does the cheapest traffic school always cost the least?',
-    answer:
-      'Not always. Some providers advertise a low starting price but charge extra for certificates, processing, or other add-ons, so the total cost matters more than the headline price.',
-  },
-  {
-    question: 'Can I use any online traffic school for my ticket?',
-    answer:
-      'No. Approval and eligibility can depend on your state, court, agency, insurer, ticket type, and deadline, so verify acceptance before you pay for a course.',
-  },
-]
-
-const HOME_SEO_SUMMARY = [
-  'affordable online traffic school options',
-  'low cost traffic school by state',
-  'budget-friendly provider comparisons',
 ]
 
 export default function HomePage() {
-  const meta = buildSeoMeta(
-    '/',
-    'Low Budget Traffic School | Affordable Online Traffic School by State',
-    'Choose your state to find an affordable online traffic school provider, then review acceptance, deadlines, and total price before enrolling.'
-  )
-
-  const structuredData = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Low Budget Traffic School',
-      url: meta.canonical,
-      description: meta.description,
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'Low Budget Traffic School',
-      url: meta.canonical,
-      logo: `${meta.canonical}assets/lowbudget-traffic-school-logo.png`,
-      description:
-        'An independent referral website with online traffic school guides and provider links by state.',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Online traffic school guides by state',
-      itemListElement: TOP_STATES.map((stateSlug, index) => {
-        const state = US_STATES.find((item) => item.slug === stateSlug)
-
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          name: state ? `${state.name} online traffic school guide` : stateSlug,
-          url: `${meta.canonical}online-traffic-school/${stateSlug}`,
-        }
-      }),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: HOME_FAQ.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  ]
-
   return (
     <>
       <SeoHead meta={meta} structuredData={structuredData} />
 
-      <section id='state-selector' className='state-choice-hero relative overflow-hidden text-white'>
-        <PageContainer className='relative z-10 py-10 md:py-14 lg:py-16'>
-          <div className='mx-auto max-w-6xl'>
-            <div className='mx-auto max-w-3xl text-center'>
-              <p className='text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent-soft'>
-                Low Budget Traffic School
-              </p>
-              <h1 className='mt-3 font-poppins text-4xl font-semibold leading-tight text-white md:text-5xl'>
-                Which state is your traffic ticket in?
-              </h1>
-              <p className='mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 md:text-lg'>
-                Select the state on your ticket to continue to an online traffic school provider.
-              </p>
-            </div>
-
-            <div className='mx-auto mt-8 max-w-2xl rounded-2xl border border-white/15 bg-white/[0.08] p-4 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-5'>
-              <p className='pb-3 text-center text-sm font-medium text-slate-200'>
-                Choose a state to continue
-              </p>
-              <StateAffiliateRedirectForm
-                inputId='hero-state-selector'
-                buttonLabel='Go To Provider'
-                className='sm:items-stretch'
-              />
-            </div>
-
-            <div className='mt-6 grid gap-3 text-left sm:grid-cols-3'>
-              {SEARCH_CUES.map((point) => (
-                <div
-                  key={point}
-                  className='flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.08] p-4'
-                >
-                  <FaCheckCircle
-                    className='mt-1 shrink-0 text-brand-accent-soft'
-                    aria-hidden='true'
-                  />
-                  <p className='text-sm font-medium leading-relaxed text-slate-100'>{point}</p>
-                </div>
-              ))}
-            </div>
-            <AffiliateDisclosure className='mx-auto mt-6 max-w-3xl text-center text-slate-300' />
-          </div>
-        </PageContainer>
-      </section>
-
-      <section className='border-y border-brand-border bg-white py-12'>
-        <PageContainer className='grid gap-8 lg:grid-cols-[1.05fr,0.95fr] lg:items-center'>
-          <div className='relative min-h-[320px] overflow-hidden rounded-lg border border-brand-border bg-brand-surface shadow-sm md:min-h-[420px]'>
-            <Image
-              src='/assets/home-state-search.jpg'
-              alt='A person searching a state traffic school guide on a laptop'
-              fill
-              sizes='(max-width: 1023px) 100vw, 50vw'
-              className='object-cover'
-            />
-          </div>
-          <div className='space-y-5'>
-            <p className='text-sm font-semibold uppercase tracking-wide text-brand-accent'>
-              Affordable traffic school help
-            </p>
-            <h2 className='font-poppins text-3xl font-semibold leading-tight text-brand-ink md:text-4xl'>
-              A low advertised price only helps if the total cost still makes sense
-            </h2>
-            <p className='leading-relaxed text-slate-700'>
-              Traffic school requirements are not one-size-fits-all, and the lowest advertised
-              price is not always the best deal. Use our state guides to review total-cost
-              questions and eligibility reminders before leaving for a provider.
-            </p>
-            <div className='grid gap-3'>
-              {VISUAL_POINTS.map((point) => (
-                <div key={point} className='flex gap-3 rounded-lg bg-brand-surface p-4'>
-                  <FaShieldAlt className='mt-1 shrink-0 text-brand-success' aria-hidden='true' />
-                  <p className='text-sm leading-relaxed text-slate-700'>{point}</p>
-                </div>
-              ))}
-            </div>
-            <AffiliateDisclosure />
-          </div>
-        </PageContainer>
-      </section>
-
-      <section className='bg-brand-surface py-12'>
-        <PageContainer>
-          <div className='grid gap-4 lg:grid-cols-3'>
-            {EXPLANATION_CARDS.map((card) => {
-              const Icon = card.icon
-
-              return (
-                <div
-                  key={card.title}
-                  className='rounded-lg border border-brand-border bg-white p-6 shadow-sm'
-                >
-                  <span className='flex h-11 w-11 items-center justify-center rounded-lg bg-brand-ink text-white'>
-                    <Icon aria-hidden='true' />
-                  </span>
-                  <h2 className='mt-4 font-poppins text-2xl font-semibold text-brand-ink'>
-                    {card.title}
-                  </h2>
-                  <p className='mt-3 leading-relaxed text-slate-600'>{card.description}</p>
-                </div>
-              )
-            })}
-          </div>
-        </PageContainer>
-      </section>
-
-      <section id='state-guides' className='bg-brand-surface py-14'>
-        <PageContainer className='grid gap-8 lg:grid-cols-[0.9fr,1.1fr] lg:items-start'>
-          <div className='space-y-4'>
-            <p className='text-sm font-semibold uppercase tracking-wide text-brand-accent'>
-              Online traffic school guides
-            </p>
-            <h2 className='font-poppins text-3xl font-semibold leading-tight text-brand-ink md:text-4xl'>
-              Explore popular traffic school guides by state
-            </h2>
-            <p className='leading-relaxed text-slate-700'>
-              Review state-specific eligibility notes, cost questions, and provider next steps
-              before or after you continue to a third-party provider.
-            </p>
-            <p className='text-sm leading-relaxed text-slate-600'>
-              Common searches covered here include {HOME_SEO_SUMMARY.join(', ')}.
-            </p>
-            <Link
-              href='/online-traffic-school/california'
-              className='inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-border-strong bg-white px-4 py-2 text-sm font-semibold text-brand-ink transition hover:border-brand-primary hover:bg-brand-surface-alt'
-            >
-              Start with the California guide
-              <FaArrowRight aria-hidden='true' />
+      <section className='relative isolate overflow-hidden bg-brand-ink text-white'>
+        <Image
+          src='/assets/state-guide-hero.jpg'
+          alt=''
+          fill
+          priority
+          sizes='100vw'
+          quality={85}
+          className='-z-20 object-cover object-[70%_center] md:object-center'
+        />
+        <div className='coast-shade absolute inset-0 -z-10' />
+        <PageContainer className='pb-10 pt-24 md:py-16 lg:py-[76px]'>
+          <p className='flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-primary'>
+            <FiMapPin aria-hidden className='text-base' /> California traffic school
+          </p>
+          <h1 className='mt-4 font-poppins text-[clamp(2rem,8.7vw,3.3rem)] font-bold leading-[1.08] tracking-[-0.045em] md:text-[clamp(3rem,5.1vw,4.25rem)]'>
+            Got a traffic ticket<br />in <span className='text-brand-primary'>California?</span>
+          </h1>
+          <p className='mt-5 max-w-[30rem] text-base leading-relaxed text-slate-100 md:text-lg'>
+            Check your court’s requirements, find your deadline and see what online traffic school will cost before you pay.
+          </p>
+          <div className='mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7'>
+            <a href='#counties' className='primary-action min-h-[52px] w-full sm:w-auto'>
+              Find my county guide <FiChevronDown className='text-lg' aria-hidden />
+            </a>
+            <Link href={CALIFORNIA_ROUTE} className='inline-flex min-h-10 w-full items-center justify-center gap-2 text-[15px] font-semibold underline-offset-4 hover:underline sm:w-auto'>
+              California guide <FiArrowRight aria-hidden className='text-lg' />
             </Link>
           </div>
-          <StateLinkGrid onlySlugs={STATE_GUIDE_SLUGS} showDescriptions />
         </PageContainer>
       </section>
 
-      <section className='border-t border-brand-border bg-white py-14'>
-        <PageContainer className='grid gap-8 lg:grid-cols-[1.05fr,0.95fr]'>
-          <div className='space-y-4'>
-            <p className='text-sm font-semibold uppercase tracking-wide text-brand-accent'>
-              Price comparison help
+      <div className='bg-white'>
+        <PageContainer className='py-10 md:py-12'>
+          <CountyLinks />
+          <p className='mt-5 text-sm leading-6 text-slate-600'>
+            Use the county handling your ticket, even if you live elsewhere.{' '}
+            <a href='#state-guides' className='guide-link'>Ticket outside California?</a>
+          </p>
+        </PageContainer>
+      </div>
+
+      <section className='border-y border-brand-border bg-brand-surface'>
+        <PageContainer className='grid items-center gap-8 py-12 md:grid-cols-[.95fr_1fr] md:gap-12 md:py-16'>
+          <Image
+            src='/assets/home-state-search.jpg'
+            width={760}
+            height={560}
+            sizes='(max-width: 767px) 100vw, 520px'
+            alt=''
+            className='aspect-[1.45] w-full rounded-2xl object-cover md:aspect-[1.25]'
+          />
+          <div>
+            <p className='eyebrow'>Before you enroll</p>
+            <h2 className='section-heading mt-3'>What will you actually pay?</h2>
+            <p className='mt-4 leading-7 text-slate-700'>
+              A school’s advertised price covers only part of the bill. Start with the amount on
+              your court notice. Check whether it already includes the court’s traffic school fee,
+              then add tuition and any required extras.
             </p>
-            <h2 className='font-poppins text-3xl font-semibold leading-tight text-brand-ink md:text-4xl'>
-              What to check when you want the cheapest traffic school that still fits your situation
-            </h2>
-            <p className='leading-relaxed text-slate-700'>
-              A low budget traffic school search should go beyond the first price you see. Compare
-              approval status, deadline fit, mobile usability, customer support, completion
-              reporting, and total cost before you enroll.
-            </p>
-          </div>
-          <div className='space-y-4 rounded-lg border border-brand-border bg-brand-surface p-6 shadow-sm'>
-            {HOME_FAQ.map((item) => (
-              <div key={item.question} className='rounded-lg bg-white p-4'>
-                <h3 className='font-poppins text-xl font-semibold text-brand-ink'>
-                  {item.question}
-                </h3>
-                <p className='mt-2 leading-relaxed text-slate-700'>{item.answer}</p>
-              </div>
-            ))}
+            <Link href={getCaliforniaGuideRoute('cost')} className='guide-link mt-5'>
+              See a sample cost breakdown <FiArrowRight aria-hidden />
+            </Link>
           </div>
         </PageContainer>
       </section>
+
+      <section className='bg-white'>
+        <PageContainer className='grid gap-8 py-12 md:grid-cols-[.8fr_1.2fr] md:gap-16 md:py-16'>
+          <div>
+            <p className='eyebrow'>California driver guides</p>
+            <h2 className='section-heading mt-3'>From ticket to completion</h2>
+            <p className='mt-4 max-w-md leading-7 text-slate-600'>
+              Start with your court notice. Our free checklist helps you decide what to confirm next.
+            </p>
+            <Link href={CALIFORNIA_ROUTE + '#traffic-school-helper'} className='primary-action mt-6'>
+              Check my next step <FiArrowRight aria-hidden />
+            </Link>
+          </div>
+          <GuideLinks />
+        </PageContainer>
+      </section>
+
+      <PageContainer className='py-10'>
+        <section id='state-guides' aria-label='All state guides'>
+          <div id='state-selector'>
+            <h2 className='font-poppins text-xl font-semibold'>Traffic school guides by state</h2>
+            <ul className='mt-5 grid grid-cols-2 gap-x-4 text-sm sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+              {US_STATES.map(state => (
+                <li key={state.slug}>
+                  <Link href={getStateGuideRoute(state.slug)} prefetch={false} className='guide-link min-h-11'>
+                    {state.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </PageContainer>
     </>
   )
 }

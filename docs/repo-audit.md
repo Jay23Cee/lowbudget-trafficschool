@@ -1,47 +1,37 @@
-# Repository Audit
+# California release checklist
 
-## Current architecture
+## Baseline from December 21, 2026
 
-- Next.js Pages Router with TypeScript
-- shared site layout and trust pages
-- 50 Markdown-driven static state guides
-- server-side affiliate redirects
-- server-rendered XML sitemap
-- build-time validation for state content, routes, and affiliate destinations
+Search Console showed 146 impressions, no clicks and an average position of 29 for September 20 through December 19. Eight pages were indexed on December 17. The affiliate panel showed 178 all-time clicks, including 134 marked unique, and no sales. The reports cover different periods and can include different traffic sources.
 
-## Public routes
+## Review the referral before enabling it
 
-- `/`
-- `/california`
-- `/about`
-- `/privacy`
-- `/terms`
-- `/affiliate-disclosure`
-- `/online-traffic-school/[state]`
-- `/go/[state]`
-- `/go/trafficschool101`
-- `/sitemap.xml`
+1. Reconfirm the active California campaign in Traffic101's Banners & Links panel. Its description offers a 20% customer discount with commission based on 30% of the regular course price. The saved `CALIFORNIA_REFERRAL_URL` came from the Dynamic Link tool for the California internet course on December 21, 2026. It is pending review.
+2. Confirm the exact school name, principal office and license number against the [DMV list](https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-license-lookup/traffic-school-list/). Confirm online instruction and the provider's advertising rules. Check the proposed copy against [California’s advertising rule](https://govt.westlaw.com/calregs/Document/I64516F635A1E11EC8227000D3A7C4BC3?needToInjectTerms=False&originationContext=document&transitionType=StatuteNavigator&viewType=FullText).
+3. Use the merchant's approved test procedure or request a demonstration of the final California checkout and partner attribution. Confirm the percentage, mandatory fees, completion trigger and correct credited account. A matching referral ID or a visible click alone cannot establish these. Avoid real student records, payments or self-referral sales.
+4. Only after these checks, replace the pending review in `src/data/affiliate-links.ts` with a verified record containing `destinationUrl: CALIFORNIA_REFERRAL_URL`, provider name, license number, business address and ISO review date. If the approved link changes, update the pinned URL and its tests before activating.
+5. Run `npm run verify` and use the California checklist in a preview. Confirm the offer appears only after all five checks are clear. Verify that an uncertain answer hides it and no visitor parameters reach the destination. Revert the review to pending if pricing, licensing or attribution becomes uncertain.
 
-There is no placeholder API route. Static export is not supported because redirects and the sitemap use server-side rendering.
+### Draft request for Traffic101 support
 
-## Affiliate flow
+**Subject — California discount and referral verification for Low Budget Traffic School**
 
-State selectors link to `/go/[state]`. The route validates the state slug, constructs an HTTPS provider URL, preserves required tracking parameters, and forwards only safe non-reserved query parameters. Invalid states return 404 and invalid provider configuration fails the production build.
+Hi Traffic101 team,
 
-All states currently use the verified HTTPS TrafficSchool101 fallback destination. State-specific destinations must be confirmed before being added.
+We’re preparing a California traffic school guide for lowbudgettrafficschool.com. We generated a Dynamic Link to your California internet course using banner 57269267. Could you help us verify it before launch?
 
-## Validation and error handling
+- Can you demonstrate the 20% customer discount at checkout, including the regular tuition, discounted tuition and any mandatory charges?
+- How can we confirm attribution to our account without a live student enrollment or a self-referral? Please confirm the commission basis and when a referral earns credit.
+- What school name, California license number, principal office address and advertising disclosures should accompany the link?
 
-The static build validates:
+Thanks for your help,
 
-- complete state coverage and unique SEO metadata
-- frontmatter and filename/slug consistency
-- affiliate provider fields and HTTPS destinations
-- required affiliate tracking parameters
-- known internal routes
+Low Budget Traffic School
 
-Client-side state selection handles navigation failures and unavailable browser storage without crashing. Production pages include custom 404 and 500 responses, and the app emits minimal security headers.
+## Publish and check search coverage
 
-## Deployment and repository hygiene
-
-Use Node 20+, npm, and `package-lock.json`. Run `npm run verify` before deployment. Do not commit `.next`, `out`, logs, `*.tsbuildinfo`, `.DS_Store`, `__MACOSX`, secrets, or unrelated hardware-monitoring files.
+- Recheck dated county sources and links before publication. Run `npm run verify`. Review the homepage, mobile menu, state directory, county guides and checklist on desktop and phone sizes.
+- Release to the existing Vercel project. Verify the live root, canonical California page, sample county guide, legacy redirects and sitemap. If checks fail, restore the previous production deployment and investigate before submitting the sitemap.
+- Submit [the canonical sitemap](https://www.lowbudgettrafficschool.com/sitemap.xml) in the domain property after verifying the new URLs are live. Check the sitemap processing status. Inspect the homepage, statewide guide and three county pages in Search Console. Review crawl and canonical results before requesting indexing.
+- Count impressions and clicks by landing page each week. When analytics is enabled, compare guide visits, county selections and outbound referrals with aggregate partner results. Track completed sales separately from clicks.
+- Use the first 90 days to assess the four priority guides, 1,000 monthly impressions, 30 monthly Google clicks, 15 credited referrals and the first commission. These are working goals. Use observed query and county demand to choose the next guide.

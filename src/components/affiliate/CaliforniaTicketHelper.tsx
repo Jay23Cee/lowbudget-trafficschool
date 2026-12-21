@@ -1,240 +1,108 @@
-import { useMemo, useState } from 'react'
-import {
-  FaClipboardCheck,
-  FaExternalLinkAlt,
-  FaQuestionCircle,
-  FaShieldAlt,
-} from 'react-icons/fa'
+import { useState } from 'react'
+import { FiExternalLink } from 'react-icons/fi'
 
 import { AffiliateButton } from '@/components/AffiliateButton'
-import { AffiliateDisclosure } from '@/components/AffiliateDisclosure'
-import {
-  CaliforniaTicketHelperAnswer,
-  CaliforniaTicketHelperResult,
-  CALIFORNIA_TICKET_HELPER_STEPS,
-} from '@/data/california-funnel'
+import { getVerifiedOffer } from '@/data/affiliate-links'
+import { CALIFORNIA_TICKET_HELPER_STEPS, getHelperResult, HelperAnswers } from '@/data/california-funnel'
 
-type HelperAnswers = Partial<
-  Record<(typeof CALIFORNIA_TICKET_HELPER_STEPS)[number]['id'], CaliforniaTicketHelperAnswer>
->
+const schoolListUrl = 'https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-license-lookup/traffic-school-list/'
 
-const ANSWER_OPTIONS: {
-  label: string
-  value: CaliforniaTicketHelperAnswer
-}[] = [
+const options = [
   { label: 'Yes', value: 'yes' },
   { label: 'No', value: 'no' },
   { label: 'Not sure', value: 'not-sure' },
-]
+] as const
 
-const RESULT_CONTENT: Record<
-  CaliforniaTicketHelperResult,
-  {
-    eyebrow: string
-    title: string
-    description: string
-    nextSteps: string[]
-    showProviderCta: boolean
-  }
-> = {
-  'confirm-with-court': {
-    eyebrow: 'Next step',
-    title: 'Confirm with court first',
-    description:
-      'Your answers show at least one court-controlled issue that should be confirmed before paying for a course.',
-    nextSteps: [
-      'Check your ticket, courtesy notice, or court website for traffic school permission.',
-      'Confirm the deadline and whether online completion is accepted for your citation.',
-      'Ask the court before enrolling if there is a commercial or serious-violation concern.',
-    ],
-    showProviderCta: false,
+const guidance = {
+  incomplete: {
+    title: 'What should I check next?',
+    body: 'Use the five questions to find your next step. Only the court can confirm your eligibility.',
   },
-  'verify-provider': {
-    eyebrow: 'Next step',
-    title: 'Verify provider before enrolling',
-    description:
-      'You may be close to provider review, but you still need to verify acceptance, timing, or provider details before paying.',
-    nextSteps: [
-      'Use official California Courts and DMV resources to confirm the requirement.',
-      'Verify certificate handling, completion reporting, refund terms, and final price.',
-      'Continue to the provider only after the course fits your ticket and deadline.',
-    ],
-    showProviderCta: true,
+  court: {
+    title: 'Check with your court first',
+    body: 'Ask the traffic clerk to confirm permission and deadlines for your specific case before paying a school.',
   },
-  'ready-to-review-provider': {
-    eyebrow: 'Next step',
-    title: 'Ready to review provider terms',
-    description:
-      'Your answers suggest you have handled the main pre-enrollment checks. Review the provider terms before paying.',
-    nextSteps: [
-      'Confirm the current price, certificate handling, and support terms on the provider site.',
-      'Keep your court deadline available while enrolling.',
-      'Save completion records in case your court asks for proof.',
-    ],
-    showProviderCta: true,
+  school: {
+    title: 'Check the school’s license',
+    body: 'Select internet instruction on the DMV list. Match the name and license number with the school you plan to use.',
+  },
+  review: {
+    title: 'Review the course price and reporting',
+    body: 'Check the full cost, the refund policy and how the school sends your completion record. Leave enough time for your court to receive it.',
   },
 }
 
-interface CaliforniaTicketHelperProps {
-  className?: string
-}
-
-export function CaliforniaTicketHelper({ className = '' }: CaliforniaTicketHelperProps) {
+export function CaliforniaTicketHelper() {
   const [answers, setAnswers] = useState<HelperAnswers>({})
-  const answeredCount = Object.keys(answers).length
-  const result = useMemo(() => getHelperResult(answers), [answers])
-  const resultContent = RESULT_CONTENT[result]
-
-  function setAnswer(
-    stepId: (typeof CALIFORNIA_TICKET_HELPER_STEPS)[number]['id'],
-    answer: CaliforniaTicketHelperAnswer
-  ): void {
-    setAnswers((currentAnswers) => ({
-      ...currentAnswers,
-      [stepId]: answer,
-    }))
-  }
+  const count = Object.keys(answers).length
+  const result = getHelperResult(answers)
+  const provider = getVerifiedOffer('california')
 
   return (
-    <div
-      id='traffic-school-helper'
-      className={`rounded-lg border border-brand-border bg-white p-5 text-brand-ink shadow-sm md:p-6 ${className}`}
-    >
-      <div className='grid gap-6 lg:grid-cols-[1.08fr,0.92fr]'>
-        <div className='space-y-5'>
-          <div className='space-y-2'>
-            <p className='text-sm font-semibold text-brand-accent'>California ticket helper</p>
-            <h2 className='font-poppins text-2xl font-semibold leading-tight md:text-3xl'>
-              Check your next step before choosing traffic school
-            </h2>
-            <p className='text-sm leading-relaxed text-slate-700'>
-              Answer these non-sensitive questions on this page only. The helper does not store
-              your answers and does not decide eligibility for a court.
-            </p>
-          </div>
-
-          <div className='space-y-4'>
-            {CALIFORNIA_TICKET_HELPER_STEPS.map((step) => (
-              <fieldset key={step.id} className='rounded-lg border border-brand-border p-4'>
-                <legend className='flex gap-2 px-1 text-sm font-semibold text-brand-ink'>
-                  <FaQuestionCircle className='mt-1 shrink-0 text-brand-accent' aria-hidden='true' />
-                  <span>{step.question}</span>
+    <section id='traffic-school-helper' aria-labelledby='helper-title'>
+      <h2 className='section-heading' id='helper-title'>Check your next step</h2>
+      <p className='mt-3 leading-relaxed text-slate-600'>
+        Your answers stay on this page. You won’t need your ticket or license number.
+      </p>
+      <div className='mt-6 grid items-start gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-12'>
+        <div className='divide-y divide-slate-200 border-y border-slate-200'>
+          {CALIFORNIA_TICKET_HELPER_STEPS.map((step, index) => (
+            <div key={step.id} className='py-5'>
+              <fieldset>
+                <legend className='font-semibold leading-relaxed'>
+                  {index + 1}. {step.question}
                 </legend>
-                <p className='mt-2 text-sm leading-relaxed text-slate-600'>{step.helperText}</p>
-                <div className='mt-3 grid gap-2 sm:grid-cols-3'>
-                  {ANSWER_OPTIONS.map((option) => {
-                    const isSelected = answers[step.id] === option.value
-
-                    return (
-                      <button
-                        key={option.value}
-                        type='button'
-                        aria-pressed={isSelected}
-                        onClick={() => setAnswer(step.id, option.value)}
-                        className={`min-h-10 rounded-lg border px-3 py-2 text-sm font-semibold transition ${
-                          isSelected
-                            ? 'border-brand-accent bg-brand-accent text-white'
-                            : 'border-brand-border bg-white text-brand-ink hover:border-brand-accent'
-                        }`}
-                      >
-                        {option.label}
-                      </button>
-                    )
-                  })}
+                {'hint' in step && <p className='mt-1 text-sm leading-6 text-slate-600'>{step.hint}</p>}
+                {step.id === 'providerVerification' && provider && (
+                  <p className='mt-2 text-sm leading-6 text-slate-700'>
+                    If you’re considering our affiliate partner, look for {provider.providerName} on the{' '}
+                    <a className='guide-link' href={schoolListUrl}>DMV list</a> and match license {provider.licenseNumber} and the office at {provider.businessAddress}.
+                  </p>
+                )}
+                <div className='mt-3 flex flex-wrap gap-2'>
+                  {options.map(option => (
+                    <button
+                      type='button'
+                      key={option.value}
+                      aria-pressed={answers[step.id] === option.value}
+                      className='min-h-11 min-w-[4.5rem] rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold hover:border-teal-700 aria-pressed:border-teal-800 aria-pressed:bg-teal-800 aria-pressed:text-white'
+                      onClick={() => setAnswers(current => ({ ...current, [step.id]: option.value }))}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
                 </div>
               </fieldset>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-
-        <aside className='rounded-lg border border-brand-border bg-brand-surface p-5'>
-          <div className='space-y-4'>
-            <div className='flex items-start gap-3'>
-              <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-primary text-brand-ink'>
-                <FaClipboardCheck aria-hidden='true' />
-              </span>
-              <div>
-                <p className='text-sm font-semibold text-brand-accent'>{resultContent.eyebrow}</p>
-                <h3 className='font-poppins text-2xl font-semibold leading-tight text-brand-ink'>
-                  {resultContent.title}
-                </h3>
-              </div>
-            </div>
-            <p className='text-sm leading-relaxed text-slate-700'>{resultContent.description}</p>
-            <p className='text-xs font-semibold uppercase text-slate-600'>
-              {answeredCount} of {CALIFORNIA_TICKET_HELPER_STEPS.length} checks answered
-            </p>
-            <ul className='space-y-3 text-sm leading-relaxed text-slate-700'>
-              {resultContent.nextSteps.map((nextStep) => (
-                <li key={nextStep} className='flex gap-3'>
-                  <FaShieldAlt className='mt-1 shrink-0 text-brand-success' aria-hidden='true' />
-                  <span>{nextStep}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className='space-y-3 border-t border-brand-border pt-4'>
-              <div className='space-y-2 text-sm'>
-                <a
-                  href='https://selfhelp.courts.ca.gov/traffic/traffic-school'
-                  target='_blank'
-                  rel='noreferrer noopener'
-                  className='flex items-center gap-2 font-semibold text-brand-accent hover:text-brand-primary'
-                >
-                  California Courts traffic school guide
-                  <FaExternalLinkAlt aria-hidden='true' />
-                </a>
-                <a
-                  href='https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-license-lookup/traffic-school-list/'
-                  target='_blank'
-                  rel='noreferrer noopener'
-                  className='flex items-center gap-2 font-semibold text-brand-accent hover:text-brand-primary'
-                >
-                  California DMV traffic school list
-                  <FaExternalLinkAlt aria-hidden='true' />
-                </a>
-              </div>
-
-              {resultContent.showProviderCta ? (
-                <div className='space-y-3'>
-                  <AffiliateButton
-                    stateSlug='california'
-                    text='View Provider Option'
-                    buttonLocation='ticket_helper_result'
-                    className='w-full'
-                  />
-                  <AffiliateDisclosure />
-                </div>
-              ) : null}
-            </div>
+        <aside className='rounded-2xl border border-brand-border bg-white p-6 shadow-sm lg:sticky lg:top-28'>
+          <div role='status' aria-atomic='true'>
+            <p className='eyebrow'>{count} of {CALIFORNIA_TICKET_HELPER_STEPS.length} answered</p>
+            <h3 className='mt-3 font-poppins text-xl font-semibold'>{guidance[result].title}</h3>
+            <p className='mt-2 leading-7 text-slate-700'>{guidance[result].body}</p>
           </div>
+          <div className='mt-5'>
+            <a className='guide-link min-h-11' href='https://courts.ca.gov/find-your-court'>
+              Find your court <FiExternalLink aria-hidden />
+            </a>
+          </div>
+          <div id='provider'>
+            <a className='guide-link min-h-11' href={schoolListUrl}>
+              Find a DMV-licensed school <FiExternalLink aria-hidden />
+            </a>
+            <p className='mt-1 text-sm leading-6 text-slate-600'>
+              Select internet instruction to compare online schools. Confirm the total cost with the school.
+            </p>
+            {result === 'review' && <AffiliateButton />}
+          </div>
+          {count > 0 && (
+            <button className='mt-4 min-h-11 text-sm font-medium underline underline-offset-4' type='button' onClick={() => setAnswers({})}>
+              Clear answers
+            </button>
+          )}
         </aside>
       </div>
-    </div>
+    </section>
   )
-}
-
-function getHelperResult(answers: HelperAnswers): CaliforniaTicketHelperResult {
-  if (
-    answers.courtAllowed === 'no' ||
-    answers.courtAllowed === 'not-sure' ||
-    answers.deadlineKnown === 'no' ||
-    answers.deadlineKnown === 'not-sure' ||
-    answers.commercialConcern === 'yes' ||
-    answers.commercialConcern === 'not-sure'
-  ) {
-    return 'confirm-with-court'
-  }
-
-  if (
-    answers.priorTrafficSchool === 'yes' ||
-    answers.priorTrafficSchool === 'not-sure' ||
-    answers.providerVerification === 'no' ||
-    answers.providerVerification === 'not-sure' ||
-    Object.keys(answers).length < CALIFORNIA_TICKET_HELPER_STEPS.length
-  ) {
-    return 'verify-provider'
-  }
-
-  return 'ready-to-review-provider'
 }

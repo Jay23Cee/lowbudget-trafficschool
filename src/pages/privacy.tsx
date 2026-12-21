@@ -32,8 +32,9 @@ export default function PrivacyPage() {
             <h2 className='font-poppins text-3xl font-semibold text-brand-ink'>Information we collect</h2>
             <p className='leading-relaxed text-slate-700'>
               This site does not collect course enrollment records, student records, certificate
-              records, payment information, or traffic citation details. If analytics is configured,
-              standard usage data may be collected through Google Analytics.
+              records, payment information or traffic citation numbers. The California checklist
+              keeps answers in memory on the page. Clearing the checklist or reloading the page
+              discards them.
             </p>
           </div>
 
@@ -49,9 +50,9 @@ export default function PrivacyPage() {
           <div className='space-y-3'>
             <h2 className='font-poppins text-3xl font-semibold text-brand-ink'>Analytics</h2>
             <p className='leading-relaxed text-slate-700'>
-              Google Analytics only loads when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is configured for
-              the deployment. If the variable is absent, this site does not inject the Google
-              Analytics tracking script.
+              When enabled, Google Analytics may use cookies to measure visits, county guide
+              selections and clicks on government resources and partner links. We exclude
+              checklist answers and URL query strings from our analytics events.
             </p>
           </div>
         </PageContainer>

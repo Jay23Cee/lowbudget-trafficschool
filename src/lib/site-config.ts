@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Low Budget Traffic School'
-export const SITE_TAGLINE = 'National online traffic school referral guides by state'
+export const SITE_TAGLINE = 'Independent California traffic school guides'
 const DEFAULT_SITE_URL = 'https://www.lowbudgettrafficschool.com'
 
 function getSiteUrl(): string {

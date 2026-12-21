@@ -7,6 +7,7 @@ import { getAllGoRoutes, getAllIndexableRoutes, getStateGuideRoute } from '@/lib
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildSeoMeta, SeoHead } from '@/lib/seo'
 import { loadStateContentBySlug } from '@/lib/state-content'
 import { StateGuideTemplate } from '@/templates/StateGuideTemplate'
+import { CaliforniaGuide } from '@/templates/CaliforniaGuide'
 import { StateContentDocument } from '@/types/site'
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -96,7 +97,11 @@ export default function StateGuidePage({
   return (
     <>
       <SeoHead meta={meta} structuredData={structuredData} />
-      <StateGuideTemplate stateContent={stateContent} relatedStateSlugs={relatedStateSlugs} />
+      {stateContent.slug === 'california' ? (
+        <CaliforniaGuide stateContent={stateContent} />
+      ) : (
+        <StateGuideTemplate stateContent={stateContent} relatedStateSlugs={relatedStateSlugs} />
+      )}
     </>
   )
 }

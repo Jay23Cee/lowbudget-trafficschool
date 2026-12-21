@@ -2,6 +2,11 @@
 const nextConfig = {
   poweredByHeader: false,
   transpilePackages: ['react-markdown', 'remark-gfm'],
+  async redirects() {
+    return [
+      { source: '/california', destination: '/online-traffic-school/california', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

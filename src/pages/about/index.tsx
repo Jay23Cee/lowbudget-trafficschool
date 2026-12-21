@@ -4,8 +4,8 @@ import { buildSeoMeta, SeoHead } from '@/lib/seo'
 export default function AboutPage() {
   const meta = buildSeoMeta(
     '/about',
-    'About Low Budget Traffic School | Affiliate Referral Publisher',
-    'Learn how Low Budget Traffic School publishes state-by-state referral guides for third-party online traffic school providers.'
+    'About Low Budget Traffic School | Independent Driver Guides',
+    'Learn how we use court and DMV sources to explain California traffic school, publish state guides and disclose referral relationships.'
   )
 
   return (
@@ -17,11 +17,11 @@ export default function AboutPage() {
             About This Site
           </p>
           <h1 className='font-poppins text-4xl font-semibold leading-tight text-brand-ink md:text-5xl'>
-            Low Budget Traffic School is a referral publisher
+            About Low Budget Traffic School
           </h1>
           <p className='text-lg leading-relaxed text-slate-700'>
-            Low Budget Traffic School publishes state-by-state guides that help drivers compare
-            online traffic school options before visiting a third-party provider.
+            We help drivers understand what to check with their court and what they may owe
+            before choosing a traffic school. Our guides are free to read.
           </p>
         </PageContainer>
       </section>
@@ -29,11 +29,11 @@ export default function AboutPage() {
       <section className='py-14'>
         <PageContainer className='max-w-4xl space-y-8'>
           <div className='space-y-3'>
-            <h2 className='font-poppins text-3xl font-semibold text-brand-ink'>What we do</h2>
+            <h2 className='font-poppins text-3xl font-semibold text-brand-ink'>How we research our guides</h2>
             <p className='leading-relaxed text-slate-700'>
-              We maintain informational guide pages, state selectors, and referral links to
-              third-party providers. Our goal is to make the research step clearer before a user
-              leaves this site to enroll with a provider.
+              We check California court instructions and DMV resources, link to official sources
+              and show when we last reviewed each guide. Your court notice has the dates and
+              payment instructions for your own ticket.
             </p>
           </div>
 
@@ -50,9 +50,9 @@ export default function AboutPage() {
           <div className='space-y-3'>
             <h2 className='font-poppins text-3xl font-semibold text-brand-ink'>How this site is funded</h2>
             <p className='leading-relaxed text-slate-700'>
-              This site may earn a commission when users visit a provider through our affiliate
-              links. That affiliate relationship does not make us the course provider and does not
-              change the price or eligibility rules set by the provider.
+              We may earn a commission if you enroll through a partner link. Some offers share
+              part of that commission with drivers as a discount. Always check the final price
+              with the school before you pay.
             </p>
           </div>
         </PageContainer>

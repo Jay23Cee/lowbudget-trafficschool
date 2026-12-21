@@ -1,10 +1,10 @@
 ---
 stateName: "Colorado"
 slug: "colorado"
-seoTitle: "Best Online Traffic School Options in Colorado | Low Budget Traffic School"
+seoTitle: "Colorado Traffic School Checklist | Low Budget Traffic School"
 seoDescription: "Review online traffic school options in Colorado, understand typical eligibility questions, and compare providers before you enroll."
-hero: "Compare Online Traffic School Options in Colorado"
-intro: "Our Colorado referral guide helps drivers review provider options, understand common enrollment questions, and decide what to verify before signing up."
+hero: "Colorado traffic school checklist"
+intro: "Use this checklist to ask your court, insurer or employer which courses they accept in Colorado before you pay."
 eligibility: "Eligibility rules vary by court, agency, insurer, and provider in Colorado. Confirm whether your citation, driving history, deadline, and desired outcome qualify before you enroll."
 lastReviewed: "2026-03-14"
 faq:
@@ -35,6 +35,6 @@ This website is an affiliate referral publisher. We do not operate courses, issu
 
 ## Next step
 
-Use the state selector on this page to continue to a provider, or return to the [national state guide directory](/) to compare other locations.
+Check your notice for the contact information of the authority handling your request. Have a ticket elsewhere? [Find your state guide](/#state-guides).
 
 You can also review our [about page](/about) for details on how this site uses affiliate links.

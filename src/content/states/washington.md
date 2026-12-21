@@ -1,10 +1,10 @@
 ---
 stateName: "Washington"
 slug: "washington"
-seoTitle: "Best Online Traffic School Options in Washington | Low Budget Traffic School"
+seoTitle: "Washington Traffic School Checklist | Low Budget Traffic School"
 seoDescription: "Review online traffic school options in Washington, understand typical eligibility questions, and compare providers before you enroll."
-hero: "Compare Online Traffic School Options in Washington"
-intro: "Our Washington referral guide helps drivers review provider options, understand common enrollment questions, and decide what to verify before signing up."
+hero: "Washington traffic school checklist"
+intro: "Use this checklist to ask your court, insurer or employer which courses they accept in Washington before you pay."
 eligibility: "Eligibility rules vary by court, agency, insurer, and provider in Washington. Confirm whether your citation, driving history, deadline, and desired outcome qualify before you enroll."
 lastReviewed: "2026-03-14"
 faq:
@@ -35,6 +35,6 @@ This website is an affiliate referral publisher. We do not operate courses, issu
 
 ## Next step
 
-Use the state selector on this page to continue to a provider, or return to the [national state guide directory](/) to compare other locations.
+Check your notice for the contact information of the authority handling your request. Have a ticket elsewhere? [Find your state guide](/#state-guides).
 
 You can also review our [about page](/about) for details on how this site uses affiliate links.

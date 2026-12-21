@@ -25,10 +25,10 @@ for (const [, name, slug] of matches) {
   const content = `---
 stateName: ${quote(name)}
 slug: ${quote(slug)}
-seoTitle: ${quote(`Best Online Traffic School Options in ${name} | Low Budget Traffic School`)}
+seoTitle: ${quote(`${name} Traffic School Checklist | Low Budget Traffic School`)}
 seoDescription: ${quote(`Review online traffic school options in ${name}, understand typical eligibility questions, and compare providers before you enroll.`)}
-hero: ${quote(`Compare Online Traffic School Options in ${name}`)}
-intro: ${quote(`Our ${name} referral guide helps drivers review provider options, understand common enrollment questions, and decide what to verify before signing up.`)}
+hero: ${quote(`${name} traffic school checklist`)}
+intro: ${quote(`Use this checklist to ask your court, insurer or employer which courses they accept in ${name} before you pay.`)}
 eligibility: ${quote(`Eligibility rules vary by court, agency, insurer, and provider in ${name}. Confirm whether your citation, driving history, deadline, and desired outcome qualify before you enroll.`)}
 lastReviewed: ${quote(lastReviewed)}
 faq:
@@ -59,7 +59,7 @@ This website is an affiliate referral publisher. We do not operate courses, issu
 
 ## Next step
 
-Use the state selector on this page to continue to a provider, or return to the [national state guide directory](/) to compare other locations.
+Check your notice for the contact information of the authority handling your request. Have a ticket elsewhere? [Find your state guide](/#state-guides).
 
 You can also review our [about page](/about) for details on how this site uses affiliate links.
 `
