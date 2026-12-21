@@ -3,6 +3,7 @@ export const CALIFORNIA_GUIDES = [
     slug: 'torrance',
     kind: 'city',
     shortTitle: 'Torrance',
+    nearby: 'Redondo Beach, Hermosa Beach, Manhattan Beach, Gardena, Lawndale, Lomita, Palos Verdes Estates, Rancho Palos Verdes, Rolling Hills and Rolling Hills Estates',
     title: 'Torrance traffic school and South Bay tickets',
     description: 'Check the courthouse on a Torrance, Redondo Beach or Gardena ticket, find the LA court’s traffic school option and separate parking fines from course fees.',
     lastReviewed: '2026-12-21',
@@ -11,6 +12,7 @@ export const CALIFORNIA_GUIDES = [
     slug: 'long-beach',
     kind: 'city',
     shortTitle: 'Long Beach',
+    nearby: 'Signal Hill, San Pedro, Wilmington, Harbor City and Catalina Island',
     title: 'Long Beach traffic school and Harbor Area tickets',
     description: 'Find the Long Beach courthouse, check a Signal Hill or San Pedro ticket and confirm that Los Angeles Superior Court received your traffic school completion.',
     lastReviewed: '2026-12-21',
@@ -19,8 +21,36 @@ export const CALIFORNIA_GUIDES = [
     slug: 'inglewood',
     kind: 'city',
     shortTitle: 'Inglewood',
+    nearby: 'Hawthorne, El Segundo and Lennox',
     title: 'Inglewood traffic school for Hawthorne and El Segundo drivers',
     description: 'Check your Inglewood courthouse notice, find traffic school instructions for Hawthorne and El Segundo tickets and see how to request more time.',
+    lastReviewed: '2026-12-21',
+  },
+  {
+    slug: 'compton',
+    kind: 'city',
+    shortTitle: 'Compton',
+    nearby: 'Carson, Lynwood and Paramount',
+    title: 'Compton traffic school for Carson, Lynwood and Paramount tickets',
+    description: 'Match your notice to Compton Courthouse, look up your LA County ticket and check the court total before buying an online course.',
+    lastReviewed: '2026-12-21',
+  },
+  {
+    slug: 'bellflower',
+    kind: 'city',
+    shortTitle: 'Bellflower',
+    nearby: 'Lakewood, Cerritos, Artesia, Hawaiian Gardens and Norwalk',
+    title: 'Bellflower traffic school for Lakewood and Cerritos tickets',
+    description: 'Check the Flower Street courthouse address, compare Bellflower and Downey notices and find recorded traffic information for a Los Angeles County ticket.',
+    lastReviewed: '2026-12-21',
+  },
+  {
+    slug: 'westminster',
+    kind: 'city',
+    shortTitle: 'Westminster',
+    nearby: 'Seal Beach, Huntington Beach, Los Alamitos, Cypress and Garden Grove',
+    title: 'Westminster traffic school for West Justice Center tickets',
+    description: 'Find the Orange County traffic school request for a West Justice Center ticket, locate your OC Pay number and check your completion deadline.',
     lastReviewed: '2026-12-21',
   },
   {
@@ -164,6 +194,66 @@ const sanDiegoLocations = {
 }
 
 export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent> = {
+  compton: {
+    answer: 'If your notice lists Compton Courthouse, start with Los Angeles Superior Court. Use the ticket number or driver’s license lookup to see whether traffic school is available for your case.',
+    primaryLink: losAngeles,
+    sections: [
+      {
+        heading: 'A Carson ticket with a Compton address',
+        text: 'The county directory includes Carson, Lynwood and Paramount in the Compton district. Look for 200 W. Compton Boulevard, Compton, CA 90220 on your notice. If it names a different location, follow that assignment even if Compton is closer.',
+        sources: [{ label: 'Compton courthouse directory', href: 'https://locator.lacounty.gov/lac/Location/3176538/los-angeles-county-superior-court---south-central-district---compton' }],
+      },
+      {
+        heading: 'What does the amount on the notice cover?',
+        text: 'Compare the court’s traffic school total with the amount for paying the ticket alone. Check whether the processing fee is already included. Budget separately for a licensed school and save both receipts.',
+        points: ['If the traffic school option is missing, ask the court about eligibility before enrolling.', 'Once approved, write down the last day to finish and confirm how the school reports completion.'],
+        sources: [schoolList, statewide],
+      },
+    ],
+    related: ['los-angeles-county', 'cost', 'torrance', 'long-beach'],
+  },
+  bellflower: {
+    answer: 'For a Lakewood or Cerritos ticket, check the courthouse printed on your citation. If it names Bellflower, the county lists recorded traffic information at (562) 804-8024.',
+    primaryLink: losAngeles,
+    sections: [
+      {
+        heading: 'Bellflower or Downey?',
+        text: 'The Bellflower directory includes Artesia, Lakewood, Hawaiian Gardens and Cerritos. Norwalk appears in both courthouse directories, so use the address on the notice to identify the right office.',
+        table: { headings: ['Court', 'Address'], rows: [
+          ['Bellflower', '10025 E. Flower Street, Bellflower, CA 90706'],
+          ['Downey', '7500 E. Imperial Highway, Downey, CA 90242'],
+        ] },
+        sources: [
+          { label: 'Bellflower court and phone numbers', href: 'https://locator.lacounty.gov/lac/Location/3176783/los-angeles-county-superior-court---southeast-district---bellflower-courthouse' },
+          { label: 'Downey court directory', href: 'https://locator.lacounty.gov/lac/Location/3176536/los-angeles-county-superior-court---southeast-district---downey' },
+        ],
+      },
+      {
+        heading: 'What to ask before the response date',
+        text: 'Have your citation handy and ask the traffic clerk whether you can request traffic school, what the court charges and when the course must be complete. If you have already enrolled and need more time, check your case for an extension before the deadline.',
+        sources: [losAngelesExtension],
+      },
+    ],
+    related: ['los-angeles-county', 'long-beach', 'deadline'],
+  },
+  westminster: {
+    answer: 'A Seal Beach ticket can list the Stephen K. Tamura West Justice Center in Westminster. If your notice names this court, use Orange County’s My Court Portal, even if you live in Long Beach.',
+    primaryLink: orangeCountyPortal,
+    sections: [
+      {
+        heading: 'Check your West Justice Center notice',
+        text: 'The court is at 8141 13th Street, Westminster, CA 92683. It handles traffic cases and lists communities including Huntington Beach, Seal Beach, Cypress, Los Alamitos and Garden Grove. The court lists (657) 622-5900 for the location.',
+        sources: [{ label: 'West Justice Center details and directions', href: 'https://www.occourts.org/location/stephen-k-tamura-west-justice-center' }],
+      },
+      {
+        heading: 'Find the two numbers for your request',
+        text: 'On the front of the Violation Information Notice, look to the right of your citation number for the OC Pay number. Have both ready when you open My Court Portal.',
+        points: ['Check that the court offers traffic school for your case and save its confirmation.', 'If you need extra time to finish, request a course completion extension. A later payment date alone does not tell you when the class is due.'],
+        sources: [orangeCounty],
+      },
+    ],
+    related: ['orange-county', 'long-beach', 'deadline'],
+  },
   torrance: {
     answer: 'Look for the court name on your ticket first. If it says Torrance Courthouse, use the Los Angeles Superior Court traffic school page to look up your case and check whether you can enroll.',
     primaryLink: losAngeles,
@@ -188,7 +278,7 @@ export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent>
         sources: [schoolList, statewide],
       },
     ],
-    related: ['los-angeles-county', 'cost', 'eligibility', 'inglewood'],
+    related: ['los-angeles-county', 'cost', 'eligibility', 'inglewood', 'compton'],
   },
   'long-beach': {
     answer: 'If your ticket names Long Beach Courthouse, check the case with Los Angeles Superior Court. You can start online with your ticket number or driver’s license number.',
@@ -210,7 +300,7 @@ export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent>
         sources: [losAngeles],
       },
     ],
-    related: ['los-angeles-county', 'orange-county', 'check-completion', 'torrance'],
+    related: ['los-angeles-county', 'orange-county', 'check-completion', 'torrance', 'bellflower', 'westminster'],
   },
   inglewood: {
     answer: 'For an Inglewood Courthouse traffic ticket, open the Los Angeles Superior Court instructions and check your case before paying a school. Keep the response date on your notice handy.',
@@ -314,7 +404,7 @@ export const CALIFORNIA_GUIDE_CONTENT: Record<GuideSlug, CaliforniaGuideContent>
         sources: [orangeCounty],
       },
     ],
-    related: ['eligibility', 'deadline', 'check-completion'],
+    related: ['westminster', 'eligibility', 'deadline', 'check-completion'],
   },
   'san-diego-county': {
     answer:
